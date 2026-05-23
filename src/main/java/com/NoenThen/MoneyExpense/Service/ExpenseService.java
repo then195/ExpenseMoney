@@ -3,10 +3,16 @@ package com.NoenThen.MoneyExpense.Service;
 
 import com.NoenThen.MoneyExpense.DTO.ExpenseRequestDTO;
 import com.NoenThen.MoneyExpense.DTO.ExpenseResponse;
-import com.NoenThen.MoneyExpense.Model.*;
-import com.NoenThen.MoneyExpense.Repository.*;
+import com.NoenThen.MoneyExpense.Model.Categories;
+import com.NoenThen.MoneyExpense.Model.Expense;
+import com.NoenThen.MoneyExpense.Model.ExpenseImage;
+import com.NoenThen.MoneyExpense.Model.User;
+import com.NoenThen.MoneyExpense.Repository.CategoriesRepository;
+import com.NoenThen.MoneyExpense.Repository.ExpenseRepository;
+import com.NoenThen.MoneyExpense.Repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -14,12 +20,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 @Service
-@RequiredArgsConstructor
+
 public class ExpenseService {
+
 
     private final ExpenseRepository expenseRepository;
     private final UserRepository userRepository;
     private final CategoriesRepository categoriesRepository;
+
+    public ExpenseService(ExpenseRepository expenseRepository, UserRepository userRepository, CategoriesRepository categoriesRepository) {
+        this.expenseRepository = expenseRepository;
+        this.userRepository = userRepository;
+        this.categoriesRepository = categoriesRepository;
+    }
 
     @Transactional
     public ExpenseResponse createExpense(ExpenseRequestDTO dto) {
@@ -76,6 +89,8 @@ public class ExpenseService {
         return expenses.stream().map(e -> {
             ExpenseResponse dto = new ExpenseResponse();
             dto.setId(e.getId());
+            dto.setUserId(e.getUser().getId());
+            dto.setCategoryId(e.getCategory().getId());
             dto.setAmount(e.getAmount());
             dto.setDescription(e.getDescription());
             dto.setCurrency(e.getCurrency());
@@ -115,6 +130,10 @@ public class ExpenseService {
 //         Convert back to DTO
         ExpenseResponse responseDTO = new ExpenseResponse();
         responseDTO.setUserId(updated.getUser().getId());
+        responseDTO.setId(updated.getId());
+        responseDTO.setCategoryName(updated.getCategory().getName());
+        responseDTO.setCategoryIcon(updated.getCategory().getIcon());
+        responseDTO.setCategoryColor(updated.getCategory().getColor());
         responseDTO.setCategoryId(updated.getCategory().getId());
         responseDTO.setAmount(updated.getAmount());
         responseDTO.setCurrency(updated.getCurrency());

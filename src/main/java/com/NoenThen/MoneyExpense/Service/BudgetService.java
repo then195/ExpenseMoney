@@ -9,12 +9,18 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
+
 public class BudgetService {
 
     private final BudgetRepository budgetRepository;
     private final UserRepository userRepository;
     private final CategoriesRepository categoriesRepository;
+
+    public BudgetService(BudgetRepository budgetRepository, UserRepository userRepository, CategoriesRepository categoriesRepository) {
+        this.budgetRepository = budgetRepository;
+        this.userRepository = userRepository;
+        this.categoriesRepository = categoriesRepository;
+    }
 
     @Transactional
     public Budget createBudget(BudgetRequestDTO dto) {

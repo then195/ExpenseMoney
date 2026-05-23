@@ -10,10 +10,14 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/budgets")
-@RequiredArgsConstructor
+
 public class BudgetController {
 
     private final BudgetService budgetService;
+
+    public BudgetController(BudgetService budgetService) {
+        this.budgetService = budgetService;
+    }
 
     @PostMapping
     public ResponseEntity<Budget> createBudget(@RequestBody BudgetRequestDTO dto) {

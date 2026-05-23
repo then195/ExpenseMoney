@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
-import static org.apache.coyote.http11.Constants.a;
 
 @RestController
 @RequestMapping("/api/categories")
